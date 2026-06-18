@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipe Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1 class="title">Recipe Generator</h1>
+        <p class="subtitle">Type ingredients and get a recipe in real time</p>
+      </header>
+
+      <section class="app">
+        <div class="panel input-panel">
+          <label for="ingredients" class="label">Ingredients</label>
+          <div class="input-row">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.49 21.49 20l-6-6zM4 9.5A5.5 5.5 0 119.5 15 5.5 5.5 0 014 9.5z"/></svg>
+            <input id="ingredients" type="text" placeholder="e.g. chicken, rice, garlic" autocomplete="off" />
+            <button id="clearBtn" class="icon-btn" title="Clear"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18 6L6 18M6 6l12 12"/></svg></button>
+          </div>
+          <small class="hint">Press Enter or type commas to add multiple items. Recipes update as you type.</small>
+          <div id="chips" class="chips" aria-hidden="false"></div>
+          <div class="actions">
+            <button id="generateBtn" class="btn primary">Generate</button>
+            <button id="randomBtn" class="btn ghost">Surprise Me</button>
+          </div>
+        </div>
+
+        <div class="panel output-panel">
+          <div id="loader" class="loader hidden"><div class="spinner"></div><span>Thinking...</span></div>
+          <article id="recipe" class="recipe hidden" aria-live="polite">
+            <div class="recipe-header">
+              <h2 id="recipeName" class="recipe-title"></h2>
+              <button id="saveBtn" class="icon-btn" title="Save"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17 3H5a2 2 0 00-2 2v14l7-3 7 3V5a2 2 0 00-2-2z"/></svg></button>
+            </div>
+            <div class="meta"><strong>Cuisine:</strong> <span id="cuisine"></span></div>
+            <section class="block">
+              <h3>Ingredients</h3>
+              <ul id="recipeIngredients" class="list"></ul>
+            </section>
+            <section class="block">
+              <h3>Instructions</h3>
+              <ol id="recipeSteps" class="list"></ol>
+            </section>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">No installation needed — open <strong>index.html</strong>.</footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
